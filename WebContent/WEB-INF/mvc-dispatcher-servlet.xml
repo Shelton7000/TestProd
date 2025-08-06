@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:c="http://www.springframework.org/schema/c"
+	xmlns:cache="http://www.springframework.org/schema/cache"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:jee="http://www.springframework.org/schema/jee"
+	xmlns:lang="http://www.springframework.org/schema/lang"
+	xmlns:mvc="http://www.springframework.org/schema/mvc"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xmlns:task="http://www.springframework.org/schema/task"
+	xmlns:util="http://www.springframework.org/schema/util"
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xmlns:jpa="http://www.springframework.org/schema/data/jpa"
+	xsi:schemaLocation="http://www.springframework.org/schema/cache http://www.springframework.org/schema/cache/spring-cache.xsd
+		http://www.springframework.org/schema/jee http://www.springframework.org/schema/jee/spring-jee.xsd
+		http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc.xsd
+		http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task.xsd
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+		http://www.springframework.org/schema/lang http://www.springframework.org/schema/lang/spring-lang.xsd
+		http://www.springframework.org/schema/data/jpa http://www.springframework.org/schema/data/jpa/spring-jpa-1.8.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-4.1.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd">
+     
+     
+   
+
+       <context:component-scan base-package="com.app.*"/>
+     <!--context:include-filter type="annotation" expression="org.springframework.stereotype.Controller"/-->
+    <!--  bean class="org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor" /-->
+
+    <mvc:annotation-driven/>
+     <!--  mvc:default-servlet-handler  default-servlet-name="HomeServlet"/-->
+    
+    <!--  mvc:interceptors>
+	
+	
+   <bean id="webContentInterceptor" 
+      class="org.springframework.web.servlet.mvc.WebContentInterceptor">
+      <property name="cacheSeconds" value="0" />
+      <property name="useExpiresHeader" value="true" />
+      <property name="useCacheControlHeader" value="true" />
+      <property name="useCacheControlNoStore" value="true" />
+    </bean>
+    <mvc:interceptor>
+    <mvc:mapping path="/**"></mvc:mapping>
+<bean id="peopleInterceptor" class="com.app.controller.PeopleInterceptor"/>
+</mvc:interceptor>
+</mvc:interceptors-->
+       
+       <jpa:repositories base-package="com.app.model" />
+        <mvc:resources  mapping="/**" location="/WEB-INF/views/" ></mvc:resources>
+	<bean id="entityManagerFactory"
+		class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
+		
+		<property name="dataSource" ref="dsource" />
+		 <property name="packagesToScan" value="com.app.model" />
+		<property name="jpaVendorAdapter">
+			<bean
+class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
+				<property name="showSql" value="true" />
+			</bean>
+		</property>
+		<!-- JPA vendor properties: specific to Hibernate, in our case -->
+		<!--  property name="jpaPropertyMap">
+			<map>
+				<entry key="hibernate.dialect"
+					value="org.hibernate.dialect.MySQLDialect" />
+
+				<entry key="hibernate.hbm2ddl.auto" value="create"></entry>
+				<entry key="hibernate.format_sql" value="true"></entry>
+			</map>
+		</property-->
+
+	</bean>
+     <!--  bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <property name="prefix" value="/WEB-INF/views/"/>
+         <property name="suffix" value=".jsp"/>
+         
+     </bean-->
+     
+      
+        <!--  bean id="marsh" class="org.springframework.oxm.jaxb.Jaxb2Marshaller">
+          <property name="classesToBeBound">
+            <value>com.app.model.Pizza</value>
+          </property>
+      </bean-->
+   
+   
+      
+      
+      <!--  bean id ="jax" class="com.app.model.Jaxb2MarshallingXmlViewResolver" autowire="constructor"-->
+      
+  <!--  constructor-arg><ref bean="marsh"></ref></constructor-arg-->
+      
+      
+  <!--  /bean-->
+        
+      
+      
+       <!--  bean id="view" class="org.springframework.web.servlet.view.xml.MarshallingView" >
+     <property name="marshaller"><ref bean="jax"></ref></property>
+   </bean-->
+      
+       <!--  bean id="jsonview" class="com.app.model.JsonViewResolver">
+      
+      </bean-->
+      
+       <!--  bean id="txmanager" class="org.springframework.orm.hibernate5.HibernateTransactionManager">
+         <property name ="sessionFactory"> <ref bean ="sessionFactory"></ref></property>
+     </bean-->
+     <bean id="transactionManager" class="org.springframework.orm.jpa.JpaTransactionManager">
+  <property name="entityManagerFactory" ref="entityManagerFactory" />
+</bean>
+      <!--  bean id="transactionManager"
+        class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+        <property name="dataSource" ref="dsource" />
+    </bean-->
+    <!--  tx:annotation-driven transaction-manager="txmanager"/-->
+        <!--  bean id="resolver" class="org.springframework.web.servlet.view.ContentNegotiatingViewResolver">
+         <property name="contentNegotiationManager" >
+            <ref bean="manager"></ref>
+         </property>
+         <property name="viewResolvers">
+           <list>
+               <ref bean="jspview"></ref>
+              <ref bean="jax"></ref>
+               <ref bean="jsonview"></ref>
+               
+           </list>
+         </property>
+        </bean-->
+          <!--  bean id="viewResolver"
+    	class="org.springframework.web.servlet.view.InternalResourceViewResolver" >
+        <property name="prefix">
+            <value>/WEB-INF/views</value>
+        </property>
+        <property name="suffix">
+            <value>.jsp</value>
+        </property>
+ </bean-->
+        <!--  bean id="manager" class="org.springframework.web.accept.ContentNegotiationManager"></bean>
+        <bean id="jspview" class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+          <property name="viewClass" value="org.springframework.web.servlet.view.JstlView"></property>
+           <property name="prefix" value="/WEB-INF/views/"></property>
+            <property name="suffix" value=".jsp"></property>
+      </bean-->
+     
+     
+     <!--  bean id="sessionFactory"   class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
+     <property name ="packagesToScan" value="com.app.model"></property>
+     <property name="dataSource"><ref bean="dsource"></ref></property>
+     <property name="hibernateProperties">
+        <props>
+              <prop key="hibernate.dialect">org.hibernate.dialect.MySQLDialect</prop>
+              <prop key="hibernate.show_sql">true</prop>
+              <prop key="hibernate.format.sql">false</prop>
+              <prop key="hibernate.enable_lazy_load_no_trans">true</prop-->
+                 <!--  prop key="hibernate.current_session_context_class">thread</prop-->
+        <!-- /props>
+     
+     </property>
+     </bean-->
+     
+   <bean id="dsource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+    <property name="driverClassName" value="com.mysql.jdbc.Driver"></property>
+     <property name="url" value="jdbc:mysql://localhost:3306/world"></property>
+      <property name="username" value="root"></property>
+      <property name="password" value="root"></property>
+   </bean>
+     
+    
+     <!--  mvc:interceptors>
+	
+	
+   <bean id="webContentInterceptor" 
+      class="org.springframework.web.servlet.mvc.WebContentInterceptor">
+      <property name="cacheSeconds" value="0" />
+      <property name="useExpiresHeader" value="true" />
+      <property name="useCacheControlHeader" value="true" />
+      <property name="useCacheControlNoStore" value="true" />
+    </bean>
+
+</mvc:interceptors-->
+    <!--  bean id="persistenceExceptionTranslationPostProcessor"
+        class="org.springframework.dao.annotation.PersistenceExceptionTranslationPostProcessor"/-->
+
+
+    
+</beans>

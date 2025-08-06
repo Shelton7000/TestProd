@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Insert title here</title>
+<meta charset="ISO-8859-1">
+ <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+ <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+ <script type="text/javascript">
+ 
+ var prof = angular.module("prof", ["ngRoute"]);   
+ prof.config(function($routeProvider)
+	     {
+	       $routeProvider.when("/prod",{
+	    	   templateUrl : "product.html",
+	    	  // controller : "prodCont"
+	       }).when("/disp",{
+	    	   templateUrl : "cstripe.html"
+	        	   
+	       })
+	      
+	     });
+ 
+ 
+ prof.controller("pcontroller", ['$scope','$http',function($scope,$http)
+	 {
+	     $scope.item="";
+	     $scope.lg=false;
+	     $scope.it=false;
+	     $scope.pd="";
+	     $scope.records = [
+	         "Alfreds Futterkiste",
+	         "Berglunds snabbköp",
+	         "Centro comercial Moctezuma",
+	         "Ernst Handel",
+	     ];
+	     $scope.getProd = function() 
+         {   $scope.item="soccer ball";
+	    	 
+	    	 console.log("lg "+$scope.lg+" prd "+$scope.prd+" "+$scope.item);
+
+	         $http({
+                 method : "GET",
+                 url : 'http://localhost:8081/TestShop/prod/'+$scope.item
+             }).then( function(response)
+             		{
+             	       
+            	 $scope.lg=true;
+            	 $scope.it=false;
+            	 $scope.prd = response.data;
+             	       console.log(response.data[2].link+" sss");
+             		}, function(error)
+             		{
+             			console.log("error");
+             			
+             		});
+         };
+         
+        $scope.getItems = function() 
+         {
+        	 
+        	console.log("it");
+        	 
+	         $http({
+                 method : "GET",
+                 url :  'http://localhost:8081/TestShop/purch'
+             }).then( function(response)
+             		{ $scope.it=true;
+             		 $scope.lg=false;
+             		  $scope.pd=response.data;
+             	      // console.log("su "+$scope.pd);
+             	    /*  for (var i = 0; i <3; i++) {
+             	    	   
+             	    	    console.log("sp "+$scope.pd[i]);
+             	    	}*/
+             	 
+            	
+             		}, function(error)
+             		{
+             			console.log("error");
+             			
+             		});
+         
+         }
+         
+	 
+ }]);
+ 
+ </script>
+
+
+</head>
+<body ng-app="prof" ng-controller="pcontroller">Welcome Page
+ <!--  div class="container mt-3">
+  <h2>Thumbnail</h2>         
+<img src="pic/soc.jpg" class="img-thumbnail" alt="Cinque Terre">
+</div-->
+     <div class="container mt-3">
+          
+               <!--  a href="/Testp/out" class="btn btn-primary active">Product</a-->
+             
+     
+       <!--  form action="/Testp/prod" method="POST"-->
+        <!--  div class="container mt-3">
+               <a href="/Testp/welcome" class="btn btn-primary active">Login</a>
+        </div-->
+        <div class="input-group mb-3">
+  <input type="text" class="form-control" placeholder="Search" ng-model="item">
+  <button class="btn btn-success"  ng-click="getProd()">Go</button>
+  <!--  button class="btn btn-success"  ng-click="getItems()">purc</button-->
+  <!--  a href="#!prod" class="btn btn-primary active">Go</a-->
+</div>
+
+       <!--  /form-->
+       </div>
+       
+       
+       
+       <div class="container mt-3">
+       <button type="submit" ng-click="getItems()"  class="btn btn-primary">Purchased Items</button>
+       
+        <table class="table table-striped" ng-show="it">
+  <tr ng-repeat="x in pd">
+<td> <img src="{{x.item}}"  width="100" height="100" class="img-thumbnail"></td>
+  </tr></table>
+      
+      
+      
+       </div>
+       <!--  a href="/Testp/out" class="btn btn-primary active">Logout</a-->
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
+       <table class="table table-striped" ng-show="lg">
+  <tr ng-repeat="x in prd">
+  
+    <td> <img src="{{x.link}}"  width="100" height="100" class="img-thumbnail"> </td>
+   <td> <form action="/TestShop/check" method="POST">
+    <td><!--  a href="/TestShop/check" --></a><!-- a class="btn btn-primary" role="button">Buy</a--></td>
+     <input type="text"  name="price" value="{{x.price}}" ng-show="false"/>
+     <input type="text"  name="pid" value="{{x.prodId}}" ng-show="false"/>
+            <!--  button type="submit" class="btn btn-primary">Buy:{{x.link}}</button-->
+    </form></td>
+    <td>{{x.price}}</td>
+  </tr>
+</table>
+     <form action="/TestShop/out" method="POST">
+     <div class="container mt-3">
+          <p ng-bind="name"></p>
+               
+               <button class="btn btn-success" type="submit">Logout</button>
+     </div>
+     </form>
+     <div ng-view></div>
+</body>
+</html>

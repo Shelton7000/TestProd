@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+<script>
+//Set your publishable key: remember to change this to your live publishable key in production
+//See your keys here: https://dashboard.stripe.com/apikeys
+const stripe = Stripe('pk_test_51O7OOgDr8PvB9ulUGaG9QFN1Hug58ej2MUPTK5IBBKGBhjR05IuxztWkEse3I6rPkaiTA2zmVveczhOahk02cG1700AaUWFUKx');
+(async () => {
+	  const response = await fetch('/secret');
+	  const {client_secret: clientSecret} = await response.json();
+	  // Render the form using the clientSecret
+	})();
+	
+const appearance = {
+		  theme: 'flat',
+		  variables: { colorPrimaryText: '#262626' }
+		};
+const options = {
+  layout: {
+    type: 'tabs',
+    defaultCollapsed: false,
+  }
+};
+const elements = stripe.elements({ clientSecret, appearance });
+const paymentElement = elements.create('payment', options);
+paymentElement.mount('#payment-element');
+	
+</script>
+</head>
+<body>
+
+  <form id="payment-form">
+  <div id="payment-element">
+    <!-- Elements will create form elements here -->
+  </div>
+  <button id="submit">Submit</button>
+  <div id="error-message">
+    <!-- Display error message to your customers here -->
+  </div>
+</form>
+
+
+<label>Card
+  <div id="card-element"></div>
+</label>
+
+<label for="card-element">Card</label>
+<div id="card-element"></div>
+
+</body>
+</html>

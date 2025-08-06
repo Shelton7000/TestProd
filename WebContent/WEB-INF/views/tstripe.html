@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://js.stripe.com/v3/"></script>
+<!--  script src ="tstripe.js"></script-->
+<script>
+var stripe = Stripe('pk_test_51O7OOgDr8PvB9ulUGaG9QFN1Hug58ej2MUPTK5IBBKGBhjR05IuxztWkEse3I6rPkaiTA2zmVveczhOahk02cG1700AaUWFUKx',{
+	  apiVersion: "2023-10-16",
+});
+client='pk_test_51O7OOgDr8PvB9ulUGaG9QFN1Hug58ej2MUPTK5IBBKGBhjR05IuxztWkEse3I6rPkaiTA2zmVveczhOahk02cG1700AaUWFUKx';
+secr='51O7OOgDr8PvB9ulUvFdrvY7lVEz8Jc8vbianSDiR10P4qDe4xC0ArMl9smpAsxGo1aIbPiPxHxD4SvDJ1IZoc1qF00SQ5vFSXS';
+//var elements = stripe.elements({
+	//  clientSecret: 'CLIENT_SECRET',
+	//});
+	//sk_test_
+	clientSecret= 'CLIENT_SECRET';//client+'_secret_'+secr;
+	const appearance = {
+			  theme: 'flat',
+			  variables: { colorPrimaryText: '#262626' }
+			};
+const options = {
+		  layout: {
+		    type: 'tabs',
+		    defaultCollapsed: false,
+		  }
+		};
+const elements = stripe.elements({ clientSecret, appearance });
+const paymentElement = elements.create('payment', options);
+paymentElement.mount('#payment-element');
+function init()
+{
+	
+	//s="as";
+	//return s;
+	//document.getElementById("demo").innerHTML = "vr";
+  
+	
+//	stripe={key:"pk",apiVer:"2023"};
+	//document.getElementById("demo").innerHTML = options.apiVersion;//stripe.publishableKey;
+ /*  for (const property in stripe) {
+	   console.log(Stripe.apiKey);
+	 }*/
+	 console.log(stripe);
+
+}
+
+</script >
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+
+
+<label>Card
+  <div id="payment-element"></div>
+</label>
+
+<!--
+  Or create a <label> with a 'for' attribute,
+  referencing the ID of your container.
+-->
+<label for="payment-element">Card</label>
+<div id="payment-element"></div>
+
+</body>
+</html>
